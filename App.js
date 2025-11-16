@@ -1,16 +1,27 @@
 import React from 'react';
-import { StatusBar, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import MainPage from './components/MainPage';
+import { mockData } from './assets/mockData';
+import Card from './components/card';
 
 export default function App() {
+  // const data = generateRandomCards(100);
+  const data = mockData;
+
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor="transparent" />
       <Text style={styles.pageTitle}>Flex Grid Layout</Text>
-      <View style={styles.pageContainer}>
-        <MainPage />
-      </View>
+      <ScrollView
+        style={styles.pageContainer}
+        showsVerticalScrollIndicator={false}
+      >
+        {data.map(item => (
+          <Card
+            key={item.id}
+            item={item}
+          />
+        ))}
+      </ScrollView>
     </View>
   );
 }
@@ -20,11 +31,10 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
-    paddingTop: 60,
     backgroundColor: '#d8e4e4',
   },
   pageTitle: {
+    paddingTop: 60,
     fontSize: 30,
     lineHeight: 30,
     fontWeight: 'bold',
@@ -34,5 +44,6 @@ const styles = StyleSheet.create({
     flex: 1,
     width: '100%',
     height: '100%',
+    backgroundColor: '#dce8eb',
   },
 });
